@@ -444,6 +444,16 @@ npm run test
 | `npm start` | Inicia en producción |
 | `npm run test` | Ejecuta tests |
 
+## 🗺️ Hoja de Ruta y Madurez del Producto
+
+Estado actual: **v1.0.0 — MVP Full-Stack Funcional** (autenticación JWT, CRUD de órdenes/proveedores, PostgreSQL y despliegue Docker listos).
+
+- [x] **Fase 1 — MVP Core & Persistencia:** Frontend React 18 + Vite, API RESTful Express, autenticación JWT + bcrypt, esquema relacional PostgreSQL y contenedores Docker.
+- [ ] **Fase 2 — Control de Acceso y Auditoría (RBAC):** Implementar roles granulares (`admin`, `comprador`, `auditor`), bitácora inmutable de cambios de estado en órdenes y *refresh tokens* con revocación.
+- [ ] **Fase 3 — Automatización y Reportes:** Exportación de órdenes y estados de cuenta a PDF/Excel, notificaciones por correo ante cambios de estado y validación de inventario/recepción parcial.
+- [ ] **Fase 4 — Calidad, CI/CD y Seguridad Avanzada:** Cobertura de tests E2E (Playwright), migraciones versionadas automáticas en arranque, rate limiting en endpoints de auth y pipeline CI en GitHub Actions.
+- [ ] **Fase 5 — Producción Multi-Tenant:** Soporte para múltiples organizaciones/sucursales aisladas, backups automatizados de PostgreSQL y monitoreo de disponibilidad.
+
 ## 🤝 Contribuir
 
 1. Fork el proyecto
