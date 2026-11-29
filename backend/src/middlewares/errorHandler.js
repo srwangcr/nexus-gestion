@@ -17,16 +17,16 @@ const notFound = (req, res, next) => {
 const errorHandler = (err, req, res, next) => {
   // Determinar código de estado
   const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
-  
+  const message = err.message || 'Error interno del servidor';
+
   // Log del error en desarrollo
   if (process.env.NODE_ENV === 'development') {
-    console.error('❌ Error:', err.message);
-    console.error('Stack:', err.stack);
+    console.error('❌ Error:', err);
   }
 
   // Respuesta de error
   res.status(statusCode).json({
-    message: err.message,
+    message,
     ...(process.env.NODE_ENV === 'development' && {
       stack: err.stack
     })

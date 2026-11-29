@@ -1,5 +1,10 @@
 FROM node:20-bookworm-slim AS frontend-build
 
+# Por defecto el frontend y la API comparten origen (/api).
+# Para usar un backend externo: --build-arg VITE_API_URL=https://mi-backend.com/api
+ARG VITE_API_URL=/api
+ENV VITE_API_URL=$VITE_API_URL
+
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci

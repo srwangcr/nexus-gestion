@@ -33,10 +33,12 @@ const Register = () => {
     try {
       const response = await api.post('/auth/register', { name, email, password });
       
-      if (response.token && response.user) {
-        login(response.user, response.token);
-        navigate('/');
+      if (!response.token || !response.user) {
+        throw new Error('Respuesta inválida del servidor');
       }
+
+      login(response.user, response.token);
+      navigate('/');
     } catch (err) {
       setError(err.message || 'Error al registrar usuario');
     } finally {

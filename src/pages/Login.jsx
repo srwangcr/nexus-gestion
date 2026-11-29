@@ -20,10 +20,12 @@ const Login = () => {
     try {
       const response = await api.post('/auth/login', { email, password });
       
-      if (response.token && response.user) {
-        login(response.user, response.token);
-        navigate('/');
+      if (!response.token || !response.user) {
+        throw new Error('Respuesta inválida del servidor');
       }
+
+      login(response.user, response.token);
+      navigate('/');
     } catch (err) {
       setError(err.message || 'Error al iniciar sesión');
     } finally {

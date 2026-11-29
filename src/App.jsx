@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/common/Navbar';
 import Dashboard from './pages/Dashboard';
@@ -22,6 +22,9 @@ export default function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              {/* Alias: evita 404 si se abre la ruta con el prefijo de la API */}
+              <Route path="/auth/login" element={<Navigate to="/login" replace />} />
+              <Route path="/auth/register" element={<Navigate to="/register" replace />} />
               <Route 
                 path="/orders" 
                 element={

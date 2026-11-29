@@ -176,6 +176,14 @@ JWT_EXPIRES_IN=24h
 CORS_ORIGIN=*
 ```
 
+El frontend usa `/api` por defecto: Vite redirige esas peticiones a
+`http://localhost:3000` (se puede cambiar con `VITE_API_PROXY_TARGET`). Si el
+backend está en otro host, crea un `.env` en la raíz del proyecto:
+
+```env
+VITE_API_URL=https://mi-backend.com/api
+```
+
 ### 5. Configurar base de datos
 
 **Opción A - Con usuario postgres:**
@@ -241,6 +249,9 @@ docker run -d --name nexus-postgres \
   postgres:15
 
 docker build -t nexus-gestion:latest .
+
+# Si la API no está en el mismo contenedor:
+# docker build --build-arg VITE_API_URL=https://mi-backend.com/api -t nexus-gestion:latest .
 
 until docker exec nexus-postgres pg_isready -U nexus -d orders_db; do sleep 2; done
 docker exec -i nexus-postgres psql -U nexus -d orders_db \
