@@ -138,8 +138,8 @@ proyect1
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/srwangcr/gestion_page_project.git
-cd gestion_page_project
+git clone https://github.com/srwangcr/nexus-gestion.git
+cd nexus-gestion
 ```
 
 ### 2. Instalar dependencias del Frontend
